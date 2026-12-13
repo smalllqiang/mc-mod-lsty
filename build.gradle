@@ -1,0 +1,75 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'maven-publish'
+}
+
+repositories {
+	// Loom 已经自动加入了 Minecraft 与 Fabric 的仓库；
+	// 只有在依赖其它 mod / 第三方库时才需要在这里追加仓库。
+}
+
+loom {
+	// 把客户端专用代码拆到独立的 client 源集（src/client/java），
+	// 服务端不会加载这些类。
+	splitEnvironmentSourceSets()
+
+	mods {
+		"lsty" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+dependencies {
+	// 版本号统一写在 gradle.properties 里
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+	// Fabric API（可选，但基本上都会用到）
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	// Minecraft 26.3 运行在 Java 25 上
+	it.options.release = 25
+}
+
+java {
+	// 固定使用 JDK 25 编译，Gradle 会自动查找本机已安装的 25
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(25)
+	}
+	withSourcesJar()
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+
+	from("LICENSE") {
+		rename { "${it}_$projectName" }
+	}
+}
+
+// 发布到 Maven 仓库时使用
+publishing {
+	publications {
+		create("mavenJava", MavenPublication) {
+			from components.java
+		}
+	}
+
+	repositories {
+		// 在这里配置要发布到的仓库
+	}
+}

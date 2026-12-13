@@ -1,0 +1,39 @@
+{
+	"schemaVersion": 1,
+	"id": "lsty",
+	"version": "${version}",
+	"name": "lsty",
+	"description": "一个还什么都没有实现的 Minecraft 模组。",
+	"authors": [
+		"smalllqiang"
+	],
+	"contact": {
+		"homepage": "https://github.com/smalllqiang/mc-mod-lsty",
+		"sources": "https://github.com/smalllqiang/mc-mod-lsty",
+		"issues": "https://github.com/smalllqiang/mc-mod-lsty/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/lsty/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"moe.slq.lsty.LstyMod"
+		],
+		"client": [
+			"moe.slq.lsty.client.LstyModClient"
+		]
+	},
+	"mixins": [
+		"lsty.mixins.json",
+		{
+			"config": "lsty.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
