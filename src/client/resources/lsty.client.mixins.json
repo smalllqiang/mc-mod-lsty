@@ -3,7 +3,10 @@
 	"package": "moe.slq.lsty.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-		"ExampleClientMixin"
+		"ClientChunkCacheMixin",
+		"ClientLevelMixin",
+		"EntityGlowMixin",
+		"MinecraftGlowMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

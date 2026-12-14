@@ -3,7 +3,7 @@
 	"id": "lsty",
 	"version": "${version}",
 	"name": "lsty",
-	"description": "一个还什么都没有实现的 Minecraft 模组。",
+	"description": "客户端方块 / 实体高亮查询模组。",
 	"authors": [
 		"smalllqiang"
 	],
@@ -24,7 +24,6 @@
 		]
 	},
 	"mixins": [
-		"lsty.mixins.json",
 		{
 			"config": "lsty.client.mixins.json",
 			"environment": "client"
