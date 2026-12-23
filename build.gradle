@@ -52,12 +52,21 @@ java {
 	withSourcesJar()
 }
 
+// 构建产物命名：{mod名}-{mod版本}-{mod加载器}+mc{mc版本}.jar
+// 例如 lsty-0.2.0-fabric+mc26.4.1.jar
+def modName = project.name
+def modLoader = "fabric"
+base {
+	archivesName = "${modName}-${project.version}-${modLoader}+mc${project.minecraft_version}"
+	// 版本号已包含在 archivesName 中，避免 Gradle 再追加一次
+	version = ""
+}
+
 jar {
-	def projectName = project.name
-	inputs.property "projectName", projectName
+	inputs.property "projectName", modName
 
 	from("LICENSE") {
-		rename { "${it}_$projectName" }
+		rename { "${it}_$modName" }
 	}
 }
 
