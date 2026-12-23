@@ -3,7 +3,6 @@ package moe.slq.lsty.client.highlight;
 import java.util.Locale;
 
 import net.minecraft.util.ARGB;
-import net.minecraft.util.Mth;
 
 /**
  * 高亮颜色的解析 / 格式化 / 亮度处理。
@@ -62,7 +61,7 @@ public final class HighlightColors {
 
 	/** 把 RGB 按比例压暗，用于实体原版描边（原版会强制 alpha 为 255）。 */
 	public static int scaleRgb(int rgb, float factor) {
-		float clamped = Mth.clamp(factor, 0.0F, 1.0F);
+		float clamped = Math.clamp(factor, 0.0F, 1.0F);
 		int r = Math.round(ARGB.red(rgb) * clamped);
 		int g = Math.round(ARGB.green(rgb) * clamped);
 		int b = Math.round(ARGB.blue(rgb) * clamped);
@@ -71,11 +70,11 @@ public final class HighlightColors {
 
 	/** 给方块描边加上由亮度决定的 alpha。 */
 	public static int withBrightnessAlpha(int rgb, float brightness, int minimumAlpha) {
-		int alpha = Math.max(minimumAlpha, Math.round(255.0F * Mth.clamp(brightness, 0.0F, 1.0F)));
+		int alpha = Math.max(minimumAlpha, Math.round(255.0F * Math.clamp(brightness, 0.0F, 1.0F)));
 		return withAlpha(rgb, alpha);
 	}
 
 	public static int withAlpha(int rgb, int alpha) {
-		return ARGB.color(Mth.clamp(alpha, 0, 255), ARGB.red(rgb), ARGB.green(rgb), ARGB.blue(rgb));
+		return ARGB.color(Math.clamp(alpha, 0, 255), ARGB.red(rgb), ARGB.green(rgb), ARGB.blue(rgb));
 	}
 }

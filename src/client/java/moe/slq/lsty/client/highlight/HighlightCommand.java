@@ -6,15 +6,15 @@ import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
 import java.util.stream.Stream;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.arguments.BooleanArgument;
 import net.minecraft.commands.arguments.IdentifierArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -24,13 +24,13 @@ import net.minecraft.resources.Identifier;
  */
 public final class HighlightCommand {
 	private static final SuggestionProvider<FabricClientCommandSource> QUERY_NAMES =
-			(context, builder) -> SharedSuggestionProvider.suggest(
+			(context, builder) -> SuggestionContext.suggest(
 					HighlightManager.getInstance().queries().stream().map(HighlightQuery::getName),
 					builder
 			);
 
 	private static final SuggestionProvider<FabricClientCommandSource> BLOCK_IDS =
-			(context, builder) -> SharedSuggestionProvider.suggest(
+			(context, builder) -> SuggestionContext.suggest(
 					BuiltInRegistries.BLOCK.keySet().stream()
 							.filter(id -> !id.getPath().equals("air"))
 							.map(Identifier::toString)
@@ -39,7 +39,7 @@ public final class HighlightCommand {
 			);
 
 	private static final SuggestionProvider<FabricClientCommandSource> ENTITY_IDS =
-			(context, builder) -> SharedSuggestionProvider.suggest(
+			(context, builder) -> SuggestionContext.suggest(
 					BuiltInRegistries.ENTITY_TYPE.keySet().stream()
 							.map(Identifier::toString)
 							.sorted(),
@@ -47,7 +47,7 @@ public final class HighlightCommand {
 			);
 
 	private static final SuggestionProvider<FabricClientCommandSource> COLORS =
-			(context, builder) -> SharedSuggestionProvider.suggest(
+			(context, builder) -> SuggestionContext.suggest(
 					Stream.of("#FFFFFF", "#FF5555", "#FF9A3C", "#FFD84A", "#62D96B", "#45D6D6", "#4C9AFF", "#A46BFF", "#FF6BD6"),
 					builder
 			);
@@ -61,7 +61,7 @@ public final class HighlightCommand {
 						.then(literal("open").executes(HighlightCommand::open))
 						.then(literal("list").executes(HighlightCommand::list))
 						.then(literal("add")
-								.then(argument("name", StringArgumentType.string())
+								.then(argument("name", StringArgument.string())
 										.then(literal("block")
 												.then(argument("id", IdentifierArgument.id())
 														.suggests(BLOCK_IDS)
@@ -71,17 +71,17 @@ public final class HighlightCommand {
 														.suggests(ENTITY_IDS)
 														.executes(HighlightCommand::addEntity)))))
 						.then(literal("remove")
-								.then(argument("name", StringArgumentType.string())
+								.then(argument("name", StringArgument.string())
 										.suggests(QUERY_NAMES)
 										.executes(HighlightCommand::remove)))
 						.then(literal("enable")
-								.then(argument("name", StringArgumentType.string())
+								.then(argument("name", StringArgument.string())
 										.suggests(QUERY_NAMES)
-										.then(argument("enabled", BoolArgumentType.bool())
+										.then(argument("enabled", BooleanArgument.bool())
 												.executes(HighlightCommand::enable))))
 						.then(literal("target")
 								.then(literal("add")
-										.then(argument("name", StringArgumentType.string())
+										.then(argument("name", StringArgument.string())
 												.suggests(QUERY_NAMES)
 												.then(literal("block")
 														.then(argument("id", IdentifierArgument.id())
@@ -92,7 +92,7 @@ public final class HighlightCommand {
 																.suggests(ENTITY_IDS)
 																.executes(HighlightCommand::targetAddEntity)))))
 								.then(literal("remove")
-										.then(argument("name", StringArgumentType.string())
+										.then(argument("name", StringArgument.string())
 												.suggests(QUERY_NAMES)
 												.then(literal("block")
 														.then(argument("id", IdentifierArgument.id())
@@ -103,23 +103,23 @@ public final class HighlightCommand {
 																.suggests(ENTITY_IDS)
 																.executes(HighlightCommand::targetRemoveEntity))))))
 						.then(literal("set")
-								.then(argument("name", StringArgumentType.string())
+								.then(argument("name", StringArgument.string())
 										.suggests(QUERY_NAMES)
 										.then(literal("max")
-												.then(argument("value", IntegerArgumentType.integer(1, HighlightQuery.MAX_MAX_COUNT))
+												.then(argument("value", IntegerArgument.integer(1, HighlightQuery.MAX_MAX_COUNT))
 														.executes(HighlightCommand::setMax)))
 										.then(literal("range")
-												.then(argument("value", IntegerArgumentType.integer(0, HighlightQuery.MAX_RANGE_CHUNKS))
+												.then(argument("value", IntegerArgument.integer(0, HighlightQuery.MAX_RANGE_CHUNKS))
 														.executes(HighlightCommand::setRange)))
 										.then(literal("color")
-												.then(argument("value", StringArgumentType.greedyString())
+												.then(argument("value", StringArgument.greedyString())
 														.suggests(COLORS)
 														.executes(HighlightCommand::setColor)))
 										.then(literal("brightness")
-												.then(argument("value", IntegerArgumentType.integer(0, 100))
+												.then(argument("value", IntegerArgument.integer(0, 100))
 														.executes(HighlightCommand::setBrightness)))))
 						.then(literal("info")
-								.then(argument("name", StringArgumentType.string())
+								.then(argument("name", StringArgument.string())
 										.suggests(QUERY_NAMES)
 										.executes(HighlightCommand::info)))
 						.then(literal("clear").executes(HighlightCommand::clear))
@@ -166,7 +166,7 @@ public final class HighlightCommand {
 	private static int add(CommandContext<FabricClientCommandSource> context, boolean block) {
 		FabricClientCommandSource source = context.getSource();
 		HighlightManager manager = HighlightManager.getInstance();
-		String name = StringArgumentType.getString(context, "name").trim();
+		String name = StringArgument.getString(context, "name").trim();
 		Identifier id = context.getArgument("id", Identifier.class);
 
 		if (name.isBlank()) {
@@ -194,7 +194,7 @@ public final class HighlightCommand {
 
 	private static int remove(CommandContext<FabricClientCommandSource> context) {
 		FabricClientCommandSource source = context.getSource();
-		String name = StringArgumentType.getString(context, "name");
+		String name = StringArgument.getString(context, "name");
 		if (!HighlightManager.getInstance().removeQuery(name)) {
 			return fail(source, "lsty.command.error.not_found", name);
 		}
@@ -205,12 +205,12 @@ public final class HighlightCommand {
 
 	private static int enable(CommandContext<FabricClientCommandSource> context) {
 		FabricClientCommandSource source = context.getSource();
-		HighlightQuery query = HighlightManager.getInstance().find(StringArgumentType.getString(context, "name"));
+		HighlightQuery query = HighlightManager.getInstance().find(StringArgument.getString(context, "name"));
 		if (query == null) {
-			return fail(source, "lsty.command.error.not_found", StringArgumentType.getString(context, "name"));
+			return fail(source, "lsty.command.error.not_found", StringArgument.getString(context, "name"));
 		}
 
-		boolean enabled = BoolArgumentType.getBool(context, "enabled");
+		boolean enabled = BooleanArgument.getBool(context, "enabled");
 		query.setEnabled(enabled);
 		HighlightManager.getInstance().queryMutated(query);
 		source.sendFeedback(Component.translatable(
@@ -281,7 +281,7 @@ public final class HighlightCommand {
 			return 0;
 		}
 
-		query.setMaxCount(IntegerArgumentType.getInteger(context, "value"));
+		query.setMaxCount(IntegerArgument.getInteger(context, "value"));
 		HighlightManager.getInstance().queryMutated(query);
 		context.getSource().sendFeedback(Component.translatable("lsty.command.max", query.getName(), query.maxCount()));
 		return 1;
@@ -293,7 +293,7 @@ public final class HighlightCommand {
 			return 0;
 		}
 
-		query.setRangeChunks(IntegerArgumentType.getInteger(context, "value"));
+		query.setRangeChunks(IntegerArgument.getInteger(context, "value"));
 		HighlightManager.getInstance().queryMutated(query);
 		context.getSource().sendFeedback(Component.translatable(
 				"lsty.command.range",
@@ -310,7 +310,7 @@ public final class HighlightCommand {
 			return 0;
 		}
 
-		String raw = StringArgumentType.getString(context, "value");
+		String raw = StringArgument.getString(context, "value");
 		int color = HighlightColors.parseHex(raw);
 		if (color < 0) {
 			return fail(source, "lsty.command.error.bad_color", raw);
@@ -328,7 +328,7 @@ public final class HighlightCommand {
 			return 0;
 		}
 
-		query.setBrightness(IntegerArgumentType.getInteger(context, "value") / 100.0F);
+		query.setBrightness(IntegerArgument.getInteger(context, "value") / 100.0F);
 		HighlightManager.getInstance().queryMutated(query);
 		context.getSource().sendFeedback(Component.translatable("lsty.command.brightness", query.getName(), Math.round(query.brightness() * 100.0F)));
 		return 1;
@@ -336,7 +336,7 @@ public final class HighlightCommand {
 
 	private static int info(CommandContext<FabricClientCommandSource> context) {
 		FabricClientCommandSource source = context.getSource();
-		String name = StringArgumentType.getString(context, "name");
+		String name = StringArgument.getString(context, "name");
 		HighlightQuery query = HighlightManager.getInstance().find(name);
 		if (query == null) {
 			return fail(source, "lsty.command.error.not_found", name);
@@ -367,7 +367,7 @@ public final class HighlightCommand {
 	}
 
 	private static HighlightQuery requireQuery(CommandContext<FabricClientCommandSource> context) {
-		String name = StringArgumentType.getString(context, "name");
+		String name = StringArgument.getString(context, "name");
 		HighlightQuery query = HighlightManager.getInstance().find(name);
 		if (query == null) {
 			context.getSource().sendError(Component.translatable("lsty.command.error.not_found", name));

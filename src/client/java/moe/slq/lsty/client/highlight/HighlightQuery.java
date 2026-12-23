@@ -7,7 +7,6 @@ import java.util.Set;
 import moe.slq.lsty.LstyMod;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -78,7 +77,7 @@ public class HighlightQuery {
 	}
 
 	public void setMaxCount(int maxCount) {
-		this.maxCount = Mth.clamp(maxCount, 1, MAX_MAX_COUNT);
+		this.maxCount = Math.clamp(maxCount, 1, MAX_MAX_COUNT);
 	}
 
 	/** 配置值；0 表示自动。 */
@@ -87,7 +86,7 @@ public class HighlightQuery {
 	}
 
 	public void setRangeChunks(int rangeChunks) {
-		this.rangeChunks = Mth.clamp(rangeChunks, 0, MAX_RANGE_CHUNKS);
+		this.rangeChunks = Math.clamp(rangeChunks, 0, MAX_RANGE_CHUNKS);
 	}
 
 	public int color() {
@@ -108,7 +107,7 @@ public class HighlightQuery {
 	}
 
 	public void setBrightness(float brightness) {
-		this.brightness = Mth.clamp(brightness, 0.0F, 1.0F);
+		this.brightness = Math.clamp(brightness, 0.0F, 1.0F);
 	}
 
 	public boolean hasTargets() {
@@ -262,9 +261,9 @@ public class HighlightQuery {
 	/** 修复从 JSON 或命令里读进来的越界值。 */
 	public HighlightQuery sanitize() {
 		this.setName(this.name);
-		this.maxCount = Mth.clamp(this.maxCount, 1, MAX_MAX_COUNT);
-		this.rangeChunks = Mth.clamp(this.rangeChunks, 0, MAX_RANGE_CHUNKS);
-		this.brightness = Mth.clamp(this.brightness, 0.0F, 1.0F);
+		this.maxCount = Math.clamp(this.maxCount, 1, MAX_MAX_COUNT);
+		this.rangeChunks = Math.clamp(this.rangeChunks, 0, MAX_RANGE_CHUNKS);
+		this.brightness = Math.clamp(this.brightness, 0.0F, 1.0F);
 		this.color &= 0xFFFFFF;
 
 		if (this.blocks == null) {

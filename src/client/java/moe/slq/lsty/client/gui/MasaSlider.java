@@ -38,7 +38,7 @@ public class MasaSlider extends AbstractWidget {
 	}
 
 	@Override
-	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
 		int trackLeft = this.getX() + 3;
 		int trackRight = this.getRight() - 3;
 		int trackY = this.getBottom() - 7;
@@ -46,7 +46,7 @@ public class MasaSlider extends AbstractWidget {
 		int knobCenter = trackLeft + (int) Math.round((trackRight - trackLeft) * progress);
 
 		graphics.fill(this.getX(), this.getY(), this.getRight(), this.getBottom(), MasaStyle.FIELD);
-		graphics.outline(this.getX(), this.getY(), this.width, this.height, this.isHoveredOrFocused() ? MasaStyle.BORDER_LIGHT : MasaStyle.BORDER);
+		graphics.outline(this.getX(), this.getY(), this.width, this.height, this.isHovered() || this.isFocused() ? MasaStyle.BORDER_LIGHT : MasaStyle.BORDER);
 		graphics.fill(trackLeft, trackY, trackRight, trackY + 4, 0xFF2A2A2A);
 		graphics.fill(trackLeft, trackY, knobCenter, trackY + 4, MasaStyle.ACCENT);
 		graphics.fill(knobCenter - 4, this.getY() + 9, knobCenter + 4, this.getBottom() - 2, MasaStyle.ACCENT);

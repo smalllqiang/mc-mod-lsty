@@ -63,7 +63,7 @@
 - `ClientChunkCache#replaceWithPacketData` 的 mixin（服务端重发整块区块）；
 - 玩家的查询配置被修改（目标/范围/开关等）。
 
-> 注意：26.3 的 `ClientLevel#hasChunk` 总是返回 `true`，不能用它判断区块是否存在；必须依赖 `ClientChunkCache#getChunk(..., false)` 的返回值。
+> 注意：26.4 的 `ClientLevel#hasChunk` 总是返回 `true`，不能用它判断区块是否存在；必须依赖 `ClientChunkCache#getChunk(..., false)` 的返回值。
 
 ## 结果与渲染
 

@@ -10,7 +10,6 @@ import moe.slq.lsty.client.highlight.HighlightSnapshot;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 /**
  * 主配置界面：一条条查询的增删改 / 启停。
@@ -291,7 +290,7 @@ public class HighlightConfigScreen extends MasaScreen {
 			this.scroll = 0;
 		} else {
 			double progress = (mouseY - trackY - thumbH / 2.0) / (trackH - thumbH);
-			this.scroll = Mth.clamp((int) Math.round(progress * maxScroll), 0, maxScroll);
+			this.scroll = Math.clamp((int) Math.round(progress * maxScroll), 0, maxScroll);
 		}
 		this.rebuildRows();
 	}

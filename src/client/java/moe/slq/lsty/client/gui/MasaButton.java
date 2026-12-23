@@ -26,8 +26,8 @@ public class MasaButton extends AbstractWidget {
 	}
 
 	@Override
-	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		boolean hovered = this.isHoveredOrFocused();
+	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+		boolean hovered = this.isHovered() || this.isFocused();
 		int background;
 		int border;
 		int textColor;

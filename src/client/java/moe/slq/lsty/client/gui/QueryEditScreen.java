@@ -15,7 +15,6 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -352,7 +351,7 @@ public class QueryEditScreen extends MasaScreen {
 			this.scroll = 0;
 		} else {
 			double progress = (mouseY - trackY - thumbH / 2.0) / (trackH - thumbH);
-			this.scroll = Mth.clamp((int) Math.round(progress * maxScroll), 0, maxScroll);
+			this.scroll = Math.clamp((int) Math.round(progress * maxScroll), 0, maxScroll);
 		}
 	}
 

@@ -10,7 +10,6 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.ChunkPos;
@@ -141,7 +140,7 @@ public final class QueryEngine {
 
 		int configuredRange = this.query.rangeChunks();
 		int range = configuredRange <= 0 ? hardRange : Math.min(configuredRange, hardRange);
-		range = Mth.clamp(range, 0, HighlightQuery.MAX_RANGE_CHUNKS);
+		range = Math.clamp(range, 0, HighlightQuery.MAX_RANGE_CHUNKS);
 		int previousRange = this.resolvedRange;
 		this.resolvedRange = range;
 
@@ -271,7 +270,7 @@ public final class QueryEngine {
 		int chunkZ = chunk.getPos().z();
 		int minSectionY = chunk.getMinSectionY();
 		int maxSectionY = chunk.getMaxSectionY();
-		int playerSectionY = Mth.clamp(
+		int playerSectionY = Math.clamp(
 				SectionPos.blockToSectionCoord(player.getBlockY()),
 				minSectionY,
 				maxSectionY

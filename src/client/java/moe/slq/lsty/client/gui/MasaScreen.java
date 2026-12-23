@@ -38,16 +38,19 @@ public abstract class MasaScreen extends Screen {
 	protected abstract void layout();
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+	public void extractBackground(GuiGraphicsExtractor graphics) {
 		graphics.fill(0, 0, this.width, this.height, MasaStyle.OVERLAY);
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
+		float partialTick = graphics.partialTicks();
 		MasaStyle.panel(graphics, this.panelX, this.panelY, this.panelWidth, this.panelHeight);
 		MasaStyle.header(graphics, this.title, this.panelX, this.panelY, this.panelWidth);
 		this.renderContent(graphics, mouseX, mouseY, partialTick);
-		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+		super.extractRenderState(graphics);
 		this.renderOverlay(graphics, mouseX, mouseY, partialTick);
 	}
 

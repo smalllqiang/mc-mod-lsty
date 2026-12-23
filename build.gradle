@@ -40,7 +40,7 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
-	// Minecraft 26.3 运行在 Java 25 上
+	// Minecraft 26.4 运行在 Java 25 上
 	it.options.release = 25
 }
 
